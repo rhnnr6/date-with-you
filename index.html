@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Date With You ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  min-height: 100vh;
+  background: #eee9df;
+  color: #382e2b;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.card {
+  background: #faf8f2;
+  width: 100%;
+  max-width: 430px;
+  padding: 38px 24px;
+  text-align: center;
+  border: 1px solid #d8cfc1;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px #49372a20;
+}
+
+.small {
+  letter-spacing: 3px;
+  font-size: 10px;
+  color: #927b70;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: normal;
+  line-height: 1.35;
+  margin-bottom: 16px;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #786a61;
+}
+
+.heart {
+  font-size: 29px;
+  margin: 20px;
+  color: #963e4b;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
+  min-height: 65px;
+}
+
+button {
+  border: none;
+  padding: 13px 27px;
+  border-radius: 4px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#yes {
+  background: #773d46;
+  color: white;
+}
+
+#no {
+  background: #ded8cd;
+  color: #493e37;
+  position: relative;
+}
+
+#invite {
+  display: none;
+  animation: appear 1s ease;
+}
+
+.invite-title {
+  font-size: 32px;
+  margin: 15px 0;
+}
+
+.line {
+  width: 60px;
+  height: 1px;
+  background: #a58c7c;
+  margin: 24px auto;
+}
+
+.place {
+  background: #eee9df;
+  padding: 23px 16px;
+  margin: 18px 0;
+  border-radius: 5px;
+}
+
+.place h2 {
+  font-size: 23px;
+  font-weight: normal;
+  line-height: 1.4;
+  margin: 12px 0;
+}
+
+.details {
+  font-size: 13px;
+  line-height: 2;
+  color: #786a61;
+}
+
+.link {
+  display: inline-block;
+  text-decoration: none;
+  background: #773d46;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 4px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.footer {
+  margin-top: 28px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a18f83;
+}
+
+#promise {
+  margin-top: 22px;
+  background: #382e2b;
+  color: white;
+  width: 100%;
+}
+
+#promiseMessage {
+  display: none;
+  margin-top: 15px;
+  color: #963e4b;
+  font-style: italic;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- FIRST PAGE -->
+
+  <div id="question">
+
+    <div class="small">A LITTLE QUESTION FOR YOU</div>
+
+    <div class="heart">♡</div>
+
+    <h1>Will you go on a date with me?</h1>
+
+    <p>
+      I have something special planned for us.
+      Just you, me, and a little adventure together.
+    </p>
+
+    <div class="buttons">
+      <button id="yes" onclick="sayYes()">YES ♡</button>
+      <button id="no">NO</button>
+    </div>
+
+    <div class="footer">
+      PLEASE CHOOSE WISELY, HANDSOME.
+    </div>
+
+  </div>
+
+  <!-- INVITATION PAGE -->
+
+  <div id="invite">
+
+    <div class="small">OFFICIAL DATE INVITATION</div>
+
+    <div class="heart">♥</div>
+
+    <h1 class="invite-title">It’s a date, baby!</h1>
+
+    <p>
+      Congratulations, handsome.
+      You’ve just unlocked a whole day with me.
+      No cancelling allowed (just kidding).
+    </p>
+
+    <div class="line"></div>
+
+    <!-- DESTINATION 1 -->
+
+    <div class="place">
+
+      <div class="small">FIRST DESTINATION</div>
+
+      <h2>Jakarta Aquarium<br>& Safari</h2>
+
+      <p>
+        Let’s explore the underwater world,
+        see beautiful sea creatures,
+        and take lots of pictures together.
+      </p>
+
+      <a class="link"
+      href="https://www.google.com/maps/search/?api=1&query=Jakarta+Aquarium+Safari"
+      target="_blank" rel="noopener">
+        EXPLORE AQUARIUM ↗
+      </a>
+
+    </div>
+
+    <!-- DESTINATION 2 -->
+
+    <div class="place">
+
+      <div class="small">SECOND DESTINATION</div>
+
+      <h2>Food & Culinary Date</h2>
+
+      <p>
+        Let’s go food hunting!
+        Try delicious food, get some desserts,
+        find cute little cafes and enjoy our time.
+      </p>
+
+      <p style="margin-top:12px">
+        Good food tastes better with you.
+      </p>
+
+      <a class="link"
+      href="https://www.google.com/maps/search/?api=1&query=restaurants+near+Neo+Soho+Jakarta"
+      target="_blank" rel="noopener">
+        FIND FOOD SPOTS ↗
+      </a>
+
+    </div>
+
+    <!-- DESTINATION 3 -->
+
+    <div class="place">
+
+      <div class="small">THIRD DESTINATION</div>
+
+      <h2>Little Walk Together</h2>
+
+      <p>
+        Window shopping, walking around,
+        taking cute pictures, laughing
+        and making little memories.
+      </p>
+
+      <p style="margin-top:12px">
+        Maybe we’ll end our day at Tribeca Park.
+      </p>
+
+      <a class="link"
+      href="https://www.google.com/maps/search/?api=1&query=Tribeca+Park+Central+Park+Jakarta"
+      target="_blank" rel="noopener">
+        VIEW TRIBECA PARK ↗
+      </a>
+
+    </div>
+
+    <div class="line"></div>
+
+    <!-- DATE DETAILS -->
+
+    <div class="small">THE LITTLE DETAILS</div>
+
+    <div class="details">
+
+      <b>DATE</b><br>
+      We’ll decide together ♡
+
+      <br><br>
+
+      <b>TIME</b><br>
+      A whole day with you.
+
+      <br><br>
+
+      <b>DRESS CODE</b><br>
+      Wear something comfortable & look handsome.
+
+      <br><br>
+
+      <b>PLUS ONE</b><br>
+      Me. Obviously.
+
+    </div>
+
+    <div class="line"></div>
+
+    <h2 style="font-weight:normal">
+      One day, three little adventures.
+    </h2>
+
+    <p style="margin-top:12px">
+      I don’t need a perfect day.
+      I just want a day with you.
+      <br><br>
+      Let’s make another beautiful memory together.
+    </p>
+
+    <button id="promise" onclick="confirmDate()">
+      I PROMISE TO TAKE YOU ♡
+    </button>
+
+    <p id="promiseMessage">
+      It’s a promise then. I’ll be waiting, my love. ♡
+    </p>
+
+    <div class="footer">
+      MADE WITH LOVE, JUST FOR YOU.
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+// NO BUTTON RUNS AWAY
+
+const no = document.getElementById("no");
+
+function moveNo() {
+
+  const padding = 12;
+
+  const maxX = window.innerWidth - no.offsetWidth - padding;
+  const maxY = window.innerHeight - no.offsetHeight - padding;
+
+  let x = Math.random() * maxX;
+  let y = Math.random() * maxY;
+
+  no.style.position = "fixed";
+  no.style.zIndex = "999";
+  no.style.left = Math.max(padding, x) + "px";
+  no.style.top = Math.max(padding, y) + "px";
+
+}
+
+no.addEventListener("mouseenter", moveNo);
+
+no.addEventListener("touchstart", function(e) {
+  e.preventDefault();
+  moveNo();
+});
+
+no.addEventListener("click", moveNo);
+
+
+// YES BUTTON
+
+function sayYes() {
+
+  document.getElementById("question").style.display = "none";
+
+  document.getElementById("invite").style.display = "block";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+// PROMISE BUTTON
+
+function confirmDate() {
+
+  document.getElementById("promiseMessage").style.display = "block";
+
+  document.getElementById("promise").innerText = "PROMISE ACCEPTED ♥";
+
+}
+
+</script>
+
+</body>
+</html>
